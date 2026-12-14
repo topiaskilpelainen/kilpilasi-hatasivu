@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light"><title>KilpiLasi – Lähetä kuva ikkunastasi</title><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PJCQV3GD');</script><style>body{margin:0}</style></head><body>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+.klka{--ink:#2A3159;--or:#F6961B;--soft:#F4F5F9;--line:#DDE0EA;--muted:#5a6080;--ok:#1F8A4C;--bad:#B42318;color-scheme:only light;background:#fff;color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden;width:100%}
+.klka *{box-sizing:border-box}
+.klka h1,.klka h2,.klka h3{font-family:Rubik,system-ui,sans-serif;margin:0;text-wrap:balance;color:var(--ink);overflow-wrap:anywhere}
+.klka p,.klka li,.klka q,.klka small,.klka span{overflow-wrap:anywhere}
+.klka img{max-width:100%}
+.klka .w{max-width:980px;margin:0 auto}
+.klka .os{padding:20px 15px;border-bottom:1px solid var(--line);position:relative}
+.klka .os.sec-a{padding:0;border-bottom:0}
+.klka .os.tumma{background:var(--ink);color:#fff}.klka .os.tumma h2{color:#fff}
+.klka .os.sec-c{background:#FFF7EA}
+.klka .os h2{font-size:21px;line-height:1.2;margin-bottom:10px}
+.klka .os h3{font-size:16px;margin:0 0 4px}
+.klka .os p{margin:0 0 10px;font-size:15.5px}
+.klka .yla{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line)}
+.klka .yla .w{display:flex;align-items:center;justify-content:space-between;width:100%}
+.klka .yla img{height:30px;width:auto;display:block}
+.klka .soita{color:var(--ink);font:700 14px Rubik,sans-serif;text-decoration:none}
+.klka .hero{padding:8px 14px 4px}
+.klka .hero h1{font-size:23px;line-height:1.1}
+.klka .os .hero .ala{margin:4px 0 6px;color:var(--muted);font-size:14.5px;line-height:1.38}
+.klka .arvio{display:flex;gap:6px;align-items:center;font:600 13px Rubik,sans-serif;margin:8px 0 0;justify-content:center}
+.klka .arvio .t{color:var(--or);font-size:16px;letter-spacing:1px}
+.klka #kuvalomake{scroll-margin-top:80px}
+.klka #kl-kuvapyynto{min-height:400px}
+.klka .lom{border:1px solid var(--line);border-radius:14px;padding:10px 12px 12px;background:#fff;border-top:4px solid var(--or)}
+.klka .nap2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.klka .kn{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:8px 6px;font:600 14px Rubik,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;text-align:center}
+.klka .kn.hai{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.klka .kn svg{width:24px;height:24px;flex:none}
+.klka .lask{font-size:12.5px;color:var(--muted);margin:5px 0 0}
+.klka .os .ohje{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.3}
+.klka label.f{display:block;font:600 12.5px Rubik,sans-serif;margin:7px 0 2px}
+.klka .t-in{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font:16px Nunito,sans-serif;color:var(--muted);background:#fff;min-height:41px}
+.klka .rivi2{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}
+.klka .chips{display:flex;gap:6px;flex-wrap:wrap}
+.klka .chip{border:1.5px solid var(--line);border-radius:99px;padding:6px 10px;font:600 12.5px Rubik,sans-serif;background:#fff;color:var(--ink)}
+.klka .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.klka .laheta{display:block;width:100%;margin-top:9px;background:var(--or);color:var(--ink);border:0;border-radius:12px;padding:11px;font:700 17px Rubik,sans-serif;text-align:center}
+.klka .os .tieto{font-size:12.5px;color:var(--muted);margin:5px 0 0;text-align:center}
+.klka .os .pian{font-size:12px;color:var(--muted);margin:4px 0 0;text-align:center;font-style:italic}
+.klka .n-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.klka .n-proof>div{border:1px solid var(--line);border-radius:12px;padding:9px 4px;background:#fff}
+.klka .n-proof b{display:block;font:800 17px/1.15 Rubik,sans-serif;color:var(--ink)}.klka .n-proof span{display:block;color:var(--muted);font-size:12px;line-height:1.25;margin-top:2px}
+.klka .os.n-tiivis{padding:12px 15px}
+.klka .os .lead{color:var(--muted)}
+.klka .vaihe{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:10px}
+.klka .vaihe.nr{grid-template-columns:34px 1fr;gap:10px}
+.klka .vaihe .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font:700 15px/34px Rubik,sans-serif;text-align:center}
+.klka .os .vaihe p{margin:2px 0 0;color:var(--muted)}
+.klka .rastit{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:7px}
+.klka .rastit li{display:flex;gap:9px;align-items:flex-start;font-size:15.5px}
+.klka .rastit li:before{content:"\2713";color:var(--ok);font-weight:800;flex:none}
+.klka .rastit li>span>b{font-family:Rubik,sans-serif}
+.klka .kortit{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.klka .kortti{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--soft)}.klka .os .kortti p{margin:0}
+.klka .luvut{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:700px){.klka .luvut{grid-template-columns:repeat(4,1fr)}}
+.klka .luku{border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center}
+.klka .luku b{display:block;font:700 22px Rubik,sans-serif;color:var(--ink)}.klka .luku span{color:var(--muted);font-size:13px}
+.klka .vid{position:relative;aspect-ratio:16/9;border-radius:12px;background:#1d2340;overflow:hidden;margin-bottom:10px}
+.klka .vid video{width:100%;height:100%;object-fit:cover;display:block}
+.klka .arv{display:grid;gap:9px}
+@media (min-width:700px){.klka .arv{grid-template-columns:1fr 1fr}}
+.klka .arv>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft)}
+.klka .arv .st{color:var(--or);letter-spacing:1px}.klka .arv q{display:block;font-style:italic;margin:3px 0}.klka .arv small{color:var(--muted);font-size:13px}
+.klka .kohteet{display:grid;gap:10px}
+@media (min-width:700px){.klka .kohteet{grid-template-columns:1fr 1fr}}
+.klka .kohde{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.klka .kp2{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.klka .kp2 div{position:relative;aspect-ratio:4/3;background:var(--soft)}
+.klka .kp2 img{width:100%;height:100%;object-fit:cover;display:block}
+.klka .kp2 span{position:absolute;left:6px;bottom:6px;background:rgba(42,49,89,.88);color:#fff;font:600 11px Rubik,sans-serif;border-radius:6px;padding:1px 7px}
+.klka .kohde .kt{padding:9px 11px}.klka .os .kohde p{margin:2px 0 0;font-size:14px}
+.klka .vs{display:grid;gap:10px;margin-bottom:12px}
+@media (min-width:700px){.klka .vs{grid-template-columns:1fr 1fr}}
+.klka .vs>div{border-radius:12px;padding:11px}
+.klka .vs ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:7px;font-size:14.5px}
+.klka .vs li{display:flex;gap:7px}
+.klka .vanha{background:#FDECEC}.klka .uusi{background:#E4F5EC}
+.klka .vanha li:before{content:"\2715";color:var(--bad);font-weight:800;flex:none}.klka .uusi li:before{content:"\2713";color:var(--ok);font-weight:800;flex:none}
+.klka .cta{display:block;width:100%;max-width:560px;margin:12px auto 0;text-align:center;background:var(--or);color:var(--ink);border-radius:12px;padding:14px;font:700 17px Rubik,sans-serif;text-decoration:none}
+.klka .cta:hover{filter:brightness(.96)}
+.klka .os.tumma .kutsu{font:800 14px Rubik,sans-serif;color:var(--or);margin:0 0 4px}
+.klka .os.tumma .iso{font-size:25px;line-height:1.12;margin-bottom:6px;color:#fff}
+.klka .os.tumma .alle{opacity:.88;margin:0 0 8px}
+.klka .os.tumma .ala2{opacity:.9;margin:0 0 4px}
+.klka .kor{color:var(--or)}
+.klka .video{position:relative;aspect-ratio:16/9;border-radius:12px;background:#000;overflow:hidden}
+.klka .video video{width:100%;height:100%;object-fit:cover;display:block}
+.klka .unmute{position:absolute;inset:20% 16%;background:rgba(220,60,50,.88);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font:800 16px Rubik,sans-serif;gap:4px;cursor:pointer;border:0}
+.klka .unmute .ik{font-size:24px}
+.klka .lainaus{border-left:7px solid var(--or);background:rgba(255,255,255,.08);border-radius:0 12px 12px 0;padding:12px 13px;margin:12px 0 14px}
+.klka .os .lainaus p{font-size:15px;margin:0 0 8px}
+.klka .os .lainaus p.eka{font:700 17px/1.3 Rubik,sans-serif;color:#fff}
+.klka .allek{margin-top:10px;font:700 14px Rubik,sans-serif;color:#fff}.klka .allek small{display:block;font:400 13px Nunito,sans-serif;opacity:.8}
+.klka .xrivit{list-style:none;padding:0;margin:0 0 4px;display:grid;gap:11px}
+.klka .xrivit li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.klka .xrivit li:before{content:"\2713";background:var(--or);color:var(--ink);width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none;margin-top:1px}
+.klka .xrivit b{color:#fff}
+.klka .cta.iso-nappi{font-size:18px;padding:16px 12px;box-shadow:0 4px 0 #c97510}
+.klka .vv{border:1px solid var(--line);border-radius:12px;padding:11px;margin:10px 0;background:#fff}
+.klka .vv-h{font:700 16px/1.3 Rubik,sans-serif;margin:0 0 6px}
+.klka .os .vv-t{margin:0;font-size:14.5px}
+.klka .vv .kp2{margin-top:8px;border-radius:10px;overflow:hidden}
+.klka .vv .kpt{font-size:13px;color:var(--muted);margin:4px 0 0}
+.klka .pal{margin:0 0 14px}.klka .pal .pl-h{display:block;font:700 15px Rubik,sans-serif;margin:0 0 6px}
+.klka .ukk{border-top:1px solid var(--line);padding:10px 0}.klka .ukk:first-of-type{border-top:0}
+.klka .os .ukk h3{font-size:15.5px;margin:0 0 3px}.klka .os .ukk p{margin:0;font-size:14.5px}
+.klka .foot{background:var(--soft);padding:14px 16px;font-size:12.5px;color:var(--muted);text-align:center}.klka .foot p{margin:0}
+@media (min-width:700px){.klka .os{padding:36px 24px}.klka .os.n-tiivis{padding:16px 24px}.klka .hero{padding:22px 24px 18px}.klka .hero h1{font-size:34px}.klka .os h2{font-size:27px}.klka .os.tumma .iso{font-size:32px}.klka .hero-g{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:28px;align-items:start}}
+.klka .hero-arv{margin-top:8px;gap:6px}.klka .hero-arv>div{padding:7px 10px}.klka .hero-arv q{font-size:13.5px;line-height:1.35;margin:2px 0}.klka .hero-arv small{font-size:12px}.klka .hero-arv .st{font-size:12px}
+.klka #kuvalomake-2{scroll-margin-top:80px}.klka #kl-kuvapyynto-2{min-height:120px;margin-top:10px}
+.kl-tm{max-width:980px;margin:0 auto;padding:0 15px 20px;min-height:420px}
+</style>
+<div class="klka">
+<section class="os sec-a">
+<div class="yla"><div class="w"><img src="/img/logo.png" alt="KilpiLasi" width="113" height="30"><a class="soita" href="tel:0102999422">010 2999 422</a></div></div>
+<div class="hero"><div class="w hero-g">
+<div>
+<h1>Pientalon omistaja!</h1>
+<p class="ala"><b>Lähetä kuva ikkunastasi.</b> Et ehkä vielä halua ketään kotiisi kartoittamaan. Lähetä muutama kuva, niin arvioimme maksutta, onko ikkunoissa ongelma ja mitä niille kannattaa tehdä.</p>
+</div>
+<div>
+<div id="kuvalomake">
+<div id="kl-kuvapyynto" data-kilpisoft-kuvapyynto="kilpilasi">
+<div class="lom">
+<div class="nap2">
+<div class="kn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Ota kuva</span></div>
+<div class="kn hai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 18l5-5 3 3 2-2 4 4"/></svg><span>Lisää kuvia</span></div>
+</div>
+<div class="lask">Kuvia ei vielä lisätty (vähintään 1).</div>
+<p class="ohje">Kuvaa koko ikkuna ja lähikuva ongelmakohdasta.</p>
+<label class="f">Nimi</label>
+<div class="t-in">Etunimi Sukunimi</div>
+<div class="rivi2">
+<div><label class="f">Puhelin</label><div class="t-in">040 123 4567</div></div>
+<div><label class="f">Postinumero</label><div class="t-in">00100</div></div>
+</div>
+<label class="f">Milloin haluat soiton?</label>
+<div class="chips"><span class="chip on">Mahdollisimman pian</span><span class="chip">Aamupäivällä</span><span class="chip">Iltapäivällä</span></div>
+<a class="laheta" href="#kuvalomake">Lähetä kuvat</a>
+<p class="tieto">Maksuton. Soitamme sinulle seuraavana arkipäivänä.</p>
+<p class="pian">Lomake otetaan käyttöön pian</p>
+</div>
+</div>
+</div>
+<div class="arvio"><span class="t">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span>4,7 / 5 (312 arvostelua)</span></div>
+<div class="arv hero-arv">
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Aikataulutus onnistui ja erittäin mukava ja kohtelias asentaja. Lämpöä riittää!</q><small>Gun, Helsinki</small></div>
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Erinomainen palvelu kokonaisuudessaan ja loistava hinta-laatusuhde!</q><small>Mika, Kirkkonummi</small></div>
+</div>
+</div>
+</div></div>
+</section>
+
+<section class="os n-tiivis"><div class="w"><div class="n-proof">
+<div><b>Yli 15 440</b><span>huollettua ikkunaa</span></div>
+<div><b>Yli 3 583</b><span>huollettua ovea</span></div>
+<div><b>4,7 / 5</b><span>312 arvostelua</span></div>
+</div></div></section>
+
+<section class="os"><div class="w">
+<h2>Mitä katsomme kuvistasi</h2>
+<p class="lead">Puhelimen kuvasta näkee ne asiat, jotka ratkaisevat, kannattaako ikkunoita huoltaa.</p>
+<div class="vaihe nr"><span class="n">1</span><div><h3>Tiivisteet</h3><p>Onko tiiviste litteä, haurastunut tai irti karmista.</p></div></div>
+<div class="vaihe nr"><span class="n">2</span><div><h3>Rungon kunto</h3><p>Onko karmissa tai puitteessa tummaa, pehmeää tai halkeillutta puuta. Laho alkaa usein karmin alanurkasta.</p></div></div>
+<div class="vaihe nr"><span class="n">3</span><div><h3>Maali</h3><p>Hilseileekö maali ja onko puu harmaantunut.</p></div></div>
+<div class="vaihe nr"><span class="n">4</span><div><h3>Lasit</h3><p>Onko lasien välissä huurretta tai onko lasi rikki.</p></div></div>
+<a class="cta" href="#kuvalomake">Lähetä kuva ikkunastasi</a>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Huollettuja kohteita</h2>
+<p class="lead">Kuvat ennen ja jälkeen huollon.</p>
+<div class="kohteet">
+<div class="kohde"><div class="kp2"><div><img loading="lazy" src="/img/03-ulko-oven-kunnostus-ennen.jpg" alt="Ulko-ovi ennen huoltoa"><span>Ennen</span></div><div><img loading="lazy" src="/img/03-ulko-oven-kunnostus-jalkeen.jpg" alt="Ulko-ovi huollon jälkeen"><span>Jälkeen</span></div></div><div class="kt"><h3>Ulko-ovi</h3><p>Ovi hiottiin ja maalattiin paikan päällä.</p></div></div>
+<div class="kohde"><div class="kp2"><div><img loading="lazy" src="/img/01-ikkunan-tiivistys-ennen.jpg" alt="Ikkunan huolto ennen"><span>Ennen</span></div><div><img loading="lazy" src="/img/01-ikkunan-tiivistys-jalkeen.jpg" alt="Ikkunan huolto jälkeen"><span>Jälkeen</span></div></div><div class="kt"><h3>Ikkunan tiivistys</h3></div></div>
+<div class="kohde"><div class="kp2"><div><img loading="lazy" src="/img/02-ikkunan-lahokorjaus-ennen.jpg" alt="Ikkunan lahokorjaus ennen"><span>Ennen</span></div><div><img loading="lazy" src="/img/02-ikkunan-lahokorjaus-jalkeen.jpg" alt="Ikkunan lahokorjaus jälkeen"><span>Jälkeen</span></div></div><div class="kt"><h3>Ikkunan lahokorjaus</h3></div></div>
+<div class="kohde"><div class="kp2"><div><img loading="lazy" src="/img/04-puuikkunan-kunnostus-ennen.jpg" alt="Puuikkunan kunnostus ennen"><span>Ennen</span></div><div><img loading="lazy" src="/img/04-puuikkunan-kunnostus-jalkeen.jpg" alt="Puuikkunan kunnostus jälkeen"><span>Jälkeen</span></div></div><div class="kt"><h3>Puuikkunan kunnostus</h3></div></div>
+</div>
+</div></section>
+
+<section class="os"><div class="w"><div class="luvut">
+<div class="luku"><b>Yli 15 440</b><span>huollettua ikkunaa</span></div>
+<div class="luku"><b>Yli 3 583</b><span>huollettua ovea</span></div>
+<div class="luku"><b>35</b><span>ammattilaista</span></div>
+<div class="luku"><b>4,7 / 5</b><span>asiakastyytyväisyys</span></div>
+</div></div></section>
+
+<section class="os"><div class="w">
+<h2>Mitä asiakkaat sanovat</h2>
+
+<h3>Katso mitä mieltä Gun oli meidän ikkunahuollosta</h3>
+<p>Gun päätti ottaa meihin yhteyttä, koska hänen kotinsa ikkunat olivat yli 40 vuotta vanhat ja kunnostuksen tarpeessa. Huolsimme siis Gunin kodin ikkunat, ja nyt sisällä on huomattavasti hiljaisempaa. Muutos tulee näkymään myös säästönä Gunin sähkölaskussa.</p>
+<div class="arv">
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Aikataulutus onnistui ja erittäin mukava ja kohtelias asentaja. Lämpöä riittää!</q><small>Gun, Helsinki</small></div>
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Erinomainen palvelu kokonaisuudessaan ja loistava hinta-laatusuhde!</q><small>Mika, Kirkkonummi</small></div>
+</div>
+</div></section>
+</div>
+<div class="kl-tm" id="kl-tm"></div><script data-no-optimize="1">(function(){var d=document.getElementById('kl-tm');if(!d)return;var k=false;function l(){if(k)return;k=true;var s=document.createElement('script');s.src='https://widget.trustmary.com/9xnUZXAF9';d.appendChild(s);}if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();l();}},{rootMargin:'800px'});o.observe(d);}else{l();}})();</script>
+<div class="klka">
+
+<section class="os"><div class="w">
+<h2>Onko tämä sinulle?</h2>
+<div class="vs">
+<div class="uusi"><h3>Lähetä kuvat, jos</h3><ul>
+<li><span>asut omakoti- tai rivitalossa Uudellamaalla</span></li>
+<li><span>ikkunat vetävät, huurtuvat tai jumittavat, ja haluaisit pitää ne</span></li>
+<li><span>uusiminen on käynyt mielessä, mutta haluat ensin tietää, tarvitaanko sitä</span></li>
+<li><span>et halua vielä ketään kotiisi kartoittamaan</span></li>
+</ul></div>
+<div class="vanha"><h3>Älä lähetä, jos</h3><ul>
+<li><span>haluat joka tapauksessa uudet ikkunat</span></li>
+<li><span>ongelma on kattoikkunoissa. Niitä emme huolla.</span></li>
+<li><span>haluat uudet kaihtimet. Kaihtimiin vaihdamme vain varaosat.</span></li>
+<li><span>asut Uudenmaan ulkopuolella</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="os sec-c"><div class="w">
+<h2>Ota kuva siitä ikkunasta, joka vetää eniten.</h2>
+<p>Se vie minuutin. Katsomme kuvat ja soitamme sinulle seuraavana arkipäivänä. Kerromme, onko ikkunassa ongelma ja mitä sille kannattaa tehdä.</p>
+<a class="cta" href="#kuvalomake">Lähetä kuva ikkunastasi</a>
+</div></section>
+
+<section class="os tumma"><div class="w">
+<h2 class="iso"><span>Ajattelitko hoitaa asian</span> <span class="kor">myöhemmin?</span></h2>
+<p class="ala2">Kuulemme tämän usein. Tätä kerromme asiakkaille, jotka haluavat siirtää asiaa myöhemmäksi.</p>
+<div class="lainaus">
+<p class="eka">Joskus paras päivä selvittää ongelma on tänään.</p>
+<p>"Tärkeintä on päättää edistää asiaa nyt, eikä odottaa parempaa hetkeä, koska sellaista ei tule. Ikkunat eivät mene parempaan kuntoon missään vaiheessa. Moni ajattelee, että tarkastaa ikkunat myöhemmin tai maalaa ne joskus itse. Olemme nähneet monta kohdetta, joissa odottaminen on johtanut isoihin lahovaurioihin, koska huoltoa ei tehty ajoissa."</p>
+<div class="allek"><span>Topias Kilpeläinen</span><small>perustaja, KilpiLasi</small></div>
+</div>
+<ul class="xrivit">
+<li><span><b>Suunnitteletko siirtäväsi tätä parempiin keleihin?</b> <span>Ikkunat ovat kärsineet näistä ongelmista taas monta kuukautta, ja odottaessa vauriot kasvavat.</span></span></li>
+<li><span><b>Sinun ei tarvitse vielä varata kartoitusta.</b> <span>Nyt pitää vain tietää ikkunoiden todellinen kunto ja onko niissä isompia riskejä.</span></span></li>
+<li><span><b>Kuvat eivät sido mihinkään.</b> <span>Soitamme seuraavana arkipäivänä ja kerromme, mitä kuvista näkyy. Sen jälkeen päätät itse, tehdäänkö mitään.</span></span></li>
+</ul>
+<a class="cta iso-nappi" href="#kuvalomake">Täytä tiedot ja lähetä kuvat</a>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Vanhat ikkunat ei yleensä oo loppu. Ne on huoltamatta.</h2>
+<p>Ikkunamyyjä katsoo vetävää ikkunaa ja näkee uuden ikkunan. Me katsotaan samaa ikkunaa ja nähdään litteäksi painuneet tiivisteet, pielessä olevat säädöt ja karmiliitos, josta kylmä tulee sisään.</p>
+<p>Runko on yleensä kunnossa. Kun kaikki muu laitetaan kuntoon, ikkuna toimii taas, ja maksat siitä murto-osan uusien hinnasta.</p>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Sohvalla tarvii villasukat, vaikka patteri on täysillä</h2>
+<p>Aamulla lasit on huurussa. Makuuhuoneen ikkuna pitää painaa olkapäällä kiinni, ja joka kerta seinän lasit helähtää. Ulko-ovesta roikkuu tiivisteen pätkä, ja aina ovea avatessa mietit, että sille pitäis tehdä jotain.</p>
+<p>Sitten pyydät tarjouksen uusista ikkunoista. Summa on viisinumeroinen, ja myyjä kertoo, että hinta on voimassa tämän viikon.</p>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Me huolletaan vain ikkunoita ja ovia</h2>
+<p>Mä oon Topias KilpiLasilta. Me ollaan huollettu yli 15 440 ikkunaa ja yli 3 583 ovea, ja asiakkaat on antaneet meille 4,7 tähteä 312 arviosta.</p>
+<p>Gunin kodin ikkunat oli yli 40 vuotta vanhat, ja niiden uusiminen oli jo mielessä. Ne huollettiin, ja nyt sisällä on huomattavasti hiljaisempaa.</p>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Kuvista soittoon seuraavana arkipäivänä</h2>
+<p>Kuvien lähettäminen ei maksa mitään eikä sido mihinkään.</p>
+<div class="vaihe nr"><span class="n">1</span><div><h3>Otat kuvat puhelimella</h3><p>Yksi kuva koko ikkunasta ja yksi lähikuva siitä kohdasta, joka vetää, huurtuu tai jumittaa. Perään nimi, puhelinnumero ja postinumero.</p></div></div>
+<div class="vaihe nr"><span class="n">2</span><div><h3>Soitamme seuraavana arkipäivänä</h3><p>Kerromme, mitä kuvista näkyy ja kannattaako ikkunoita huoltaa. Arvio on maksuton.</p></div></div>
+<div class="vaihe nr"><span class="n">3</span><div><h3>Jos huolto kannattaa, tullaan paikan päälle</h3><p>Maksuttomalla kartoituskäynnillä ikkunat ja ovet katsotaan, ja saat kirjallisen tarjouksen huoltoremontista. Maksat vasta, kun oot hyväksynyt valmiin työn.</p></div></div>
+<a class="cta" href="#kuvalomake">Lähetä kuva ikkunastasi</a>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Miksi uusi tiiviste ei yksin lopeta vetoa</h2>
+<div class="vs">
+<div class="vanha"><h3>Vanha tapa</h3><ul>
+<li><span>Ikkunamyyjä tulee käymään ja toteaa, että ikkunat on loppu.</span></li>
+<li><span>Ehjät rungot puretaan ja viedään kaatopaikalle, ja lasku on viisinumeroinen.</span></li>
+<li><span>Tai rautakaupasta haetaan tiivistenauhaa ja laitetaan itse. Pian vetää taas. Koska tiiviste oli väärää materiaalia tai liian ohut.</span></li>
+</ul></div>
+<div class="uusi"><h3>Meidän tapa</h3><ul>
+<li><span>Runko jää paikalleen. Se kestää vuosikymmeniä.</span></li>
+<li><span>Tiivisteet, karmiliitokset, säädöt, osat ja jopa rikkinäisten lasien vaihdot tehdään yhdellä kertaa.</span></li>
+<li><span>Lopuksi työ käydään läpi yhdessä, ja saat kuvallisen raportin.</span></li>
+</ul></div>
+</div>
+<p>Jos puite on painunut, uusi tiiviste ei osu karmiin, ja ikkuna vetää taas. Jos säädöt korjataan mutta tiiviste on väärän paksuinen, se ei puristu ja taas vuotaa. Ja jos karmiliitos vuotaa, kylmä tulee sisään tiivisteen ohi. Siksi nämä tehdään yhdessä.</p>
+<p>KilpiLasin huoltoremontissa vanhat tiivisteet ja niitit poistetaan, ja uusi tiiviste asennetaan joka sivulle erikseen. Karmiliitokset tiivistetään, ikkunat ja ovet säädetään, ja kuluneet osat vaihdetaan.</p>
+<p>Rikkinäiset lasit vaihdetaan, lahot kohdat korjataan ja maalataan. Kaihtimiin vaihdetaan tarvittaessa varaosat. Lopuksi työ käydään yhdessä läpi.</p>
+<p>Tiivistykselle annetaan KilpiLasin tiiveystakuu, ehdot tarjouksessa.</p>
+<a class="cta" href="#kuvalomake">Lähetä kuva ikkunastasi</a>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Ennen kuin jätät kuvat ottamatta</h2>
+<p>Kuvien lähettäminen ei maksa mitään eikä sido mihinkään.</p>
+<div class="vv"><h3 class="vv-h">"Ei kuvasta voi nähdä mitään."</h3><p class="vv-t"><span>Kaikkea ei näe, se on totta. Mutta se, mikä ratkaisee, näkyy puhelimen kuvasta: onko huurre vaarallisella pinnalla, onko runko vaarassa lahota, pitääkö jo miettiä uusimista?</span> <span>Kuvista tiedetään, kannattaako ikkunoita lähteä huoltamaan. Jos kuvasta ei saa varmuutta, sanotaan se puhelimessa ja kysytään lisää.</span> <span>Yli 15 440 huollettua ikkunaa. Samat asiat toistuu talosta toiseen, ja ne tunnistaa kuvasta.</span></p></div>
+<div class="vv"><h3 class="vv-h">"En mä osaa ottaa sellaista kuvaa, josta näkee jotain."</h3><p class="vv-t"><span>Ei tarvitse osata. Puhelimen kamera riittää, eikä kuvan tarvitse olla kaunis.</span> <span>Ota yksi kuva koko ikkunasta sisältä päin. Avaa sitten ikkuna ja ota lähikuva puitteen reunasta ja karmin alanurkasta. Jos joku ikkuna vetää tai jumittaa, kuvaa juuri se.</span> <span>Jos kuvista puuttuu jotain, kerrotaan puhelimessa tarkalleen, mistä kohdasta kuva kannattaa ottaa.</span></p></div>
+<div class="vv"><h3 class="vv-h">"Sitten ne soittaa perään ja painostaa."</h3><p class="vv-t"><span>Soitamme seuraavana arkipäivänä ja kerromme, mitä kuvista näkyi. Jos et halua jatkaa, se riittää. Me ei soitella perään.</span> <span>Haluamme asiakkaiksi vain ne, jotka on varmoja, että huolto on heille oikea ratkaisu. Väkisin tehty kauppa ei kannata kummallekaan.</span> <span>"Myyjän toiminta asiallista, ei tyrkyttävää vaan informoivaa." Seija, Veikkola</span></p></div>
+<div class="vv"><h3 class="vv-h">"Mun ikkunat on liian huonossa kunnossa huollettaviksi."</h3><p class="vv-t"><span>Huonolta näyttää yleensä pinta: hilseilevä maali, harmaa puu ja kuluneet tiivisteet. Ne korjataan huollossa. Runko kestää vuosikymmeniä.</span> <span>Lahot kohdat korjataan ja maalataan, ja rikkinäiset lasit vaihdetaan. Jos puu on lahonnut läpi useasta ikkunasta, huolto ei kannata, ja silloin sanotaan se suoraan.</span> <span>Gunin ikkunat oli yli 40 vuotta vanhat. Ne huollettiin, ja nyt sisällä on huomattavasti hiljaisempaa.</span></p>
+<div class="kp2"><div><img loading="lazy" src="/img/03-ulko-oven-kunnostus-ennen.jpg" alt="Ulko-ovi ennen"><span>Ennen</span></div><div><img loading="lazy" src="/img/03-ulko-oven-kunnostus-jalkeen.jpg" alt="Ulko-ovi jälkeen"><span>Jälkeen</span></div></div>
+<p class="kpt">Ovi hiottiin ja maalattiin paikan päällä.</p></div>
+<div class="vv"><h3 class="vv-h">"Huolto on vain laastari. Ne pitää kuitenkin uusia parin vuoden päästä."</h3><p class="vv-t"><span>Laastari on se, että vaihdetaan pelkkä tiiviste ja jätetään kaikki muu ennalleen. Silloin veto tulee takaisin.</span> <span>Huollossa ikkuna laitetaan kerralla kuntoon: tiivisteet, karmiliitokset, säädöt ja kuluneet osat. Seuraava huolto on edessä ikkunoilla 15 vuoden ja ovilla 10 vuoden päästä.</span> <span>"Nyt talven jälkeen voi olla edelleen hyvin tyytyväinen, ei vedä ikkunoista ja parvekkeen ovesta ja muutoinkin tasapainotettuna toimii kuin uutena." Jouni, Helsinki</span></p></div>
+<div class="vv"><h3 class="vv-h">"Mä voin vaihtaa tiivisteet itse rautakaupan nauhalla."</h3><p class="vv-t"><span>Rautakaupan hyllyssä on muutama vaihtoehto. Ikkunoissa tiivisteprofiileja on yli 10 ja paksuuksia 7, ja samassa talossa voi olla monta eri tiivistettä.</span> <span>Liian paksu tiiviste estää ikkunaa menemästä kiinni, ja liian ohut ei tiivistä. Jos puite on painunut, oikeakaan tiiviste ei osu karmiin ennen kuin ikkuna säädetään.</span> <span>"Asunnosta lähti vetoisuus samantien ja sisätilojen lämpö nousi." Jukka</span></p></div>
+<div class="vv"><h3 class="vv-h">"Mun ikkunoissa ei oo mitään vikaa."</h3><p class="vv-t"><span>Voi olla, ja silloin sanotaan se suoraan. Mut tiivisteet painuu ja säädöt valuu niin hitaasti, ettei sitä huomaa arjessa. Sen huomaa vasta, kun lattia on kylmä, vaikka patteri on täysillä.</span> <span>Huoltoväli on ikkunoilla 15 vuotta ja ovilla 10 vuotta. Jos ikkunoille ei oo tehty mitään sen jälkeen, kuvista näkee nopeasti, onko niissä tekemistä.</span> <span>Kuvat ei maksa mitään. Jos ikkunat on kunnossa, kuulet sen seuraavana arkipäivänä.</span></p></div>
+<div class="vv"><h3 class="vv-h">"Meidän talo on niin uusi, ettei sitä tarvi."</h3><p class="vv-t"><span>Uudessa talossa ikkunat on yleensä kunnossa. Ovissa huoltoväli tulee vastaan jo 10 vuodessa.</span> <span>Jos yksikin ovi hankaa karmiin tai lukko pitää vääntää kiinni, kuvaa se. Muuten ei tarvitse tehdä mitään.</span> <span>Yli 3 583 huollettua ovea.</span></p></div>
+<div class="vv"><h3 class="vv-h">"Huoltofirma sanoo tietysti aina, että huolto riittää."</h3><p class="vv-t"><span>Huolto, joka ei toimi, tulee meille takaisin reklamaationa. Siksi sitä ei kannata myydä ikkunaan, joka on loppu.</span> <span>Jos ikkunat kannattaa uusia, sanomme sen suoraan. Päätös on sun.</span> <span>Kymmenestä kartoituksesta kahdeksassa suosittelemme huoltoa ja kahdessa ikkunaremonttia.</span></p></div>
+<div class="vv"><h3 class="vv-h">"Uudet ikkunat on kuitenkin parempia."</h3><p class="vv-t"><span>Uusi on parempi kuin vetävä vanha. Mutta huollettu vanha ikkuna toimii taas, eikä ero oo enää suuri.</span> <span>Uusiminen maksaa moninkertaisesti huoltoon verrattuna, ja ehjät rungot viedään kaatopaikalle. Siksi kannattaa ensin selvittää, tarvitseeko ikkunoita oikeasti uusia.</span> <span>"Erinomainen palvelu kokonaisuudessaan ja loistava hinta-laatusuhde!" Mika, Kirkkonummi</span></p></div>
+<div class="vv"><h3 class="vv-h">"Ei oo nyt budjettia."</h3><p class="vv-t"><span>Kuvien lähettäminen ei maksa mitään, eikä se sido mihinkään.</span> <span>Saat tiedon, mikä kannattaa tehdä nyt ja mikä voi odottaa. Huoltoremontissa maksat vasta, kun oot hyväksynyt valmiin työn.</span> <span>Laskun mukana tulee todistus kotitalousvähennystä varten.</span></p></div>
+<div class="vv"><h3 class="vv-h">"En halua ketään kotiin vielä."</h3><p class="vv-t"><span>Ei tarvitsekaan. Siksi tää alkaa kuvista.</span> <span>Katsomme kuvat, soitamme ja kerromme arvion. Kotiin tullaan vasta, jos sä haluat.</span> <span>Soitto tulee seuraavana arkipäivänä. Sen jälkeen päätät itse, tarvitaanko käyntiä ollenkaan.</span></p></div>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Jos haluat joka tapauksessa uudet ikkunat, älä lähetä kuvia</h2>
+<p>Me huolletaan ikkunoita ja ovia. Jos haluat ehdottomasti uudet, me ei olla sun firma. Mutta kallein vaihtoehto ei oo huolto. Kallein on odottaa, kunnes karmin alanurkka on laho ja ikkuna pitää oikeasti uusia.</p>
+<p>Jos ikkunat vetää, huurtuu tai jumittaa ja haluaisit pitää ne, ota puhelin ja kuvaa ne nyt. Soitamme sinulle seuraavana arkipäivänä.</p>
+<p class="tieto">Maksuton. Ei velvoita mihinkään.</p>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Näin asiakkaat kirjoitti huollon jälkeen</h2>
+<div class="pal"><b class="pl-h">Mietitkö uusimista?</b><div class="arv">
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Erinomainen palvelu kokonaisuudessaan ja loistava hinta-laatusuhde!</q><small>Mika, Kirkkonummi</small></div>
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Ennakkoarviointi korjaustarpeesta oli tarkka ja hyvä, samoin tarjous. Myös asentaja teki hyvää ja tarkkaa työtä.</q><small>Petri, Helsinki</small></div>
+</div></div>
+<div class="pal"><b class="pl-h">Karkaako lämpö?</b><div class="arv">
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Aikataulutus onnistui ja erittäin mukava ja kohtelias asentaja. Lämpöä riittää!</q><small>Gun, Helsinki</small></div>
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Asunnosta lähti vetoisuus samantien ja sisätilojen lämpö nousi.</q><small>Jukka</small></div>
+</div></div>
+<div class="pal"><b class="pl-h">Kaikki kerralla kuntoon</b><div class="arv">
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Nyt talven jälkeen voi olla edelleen hyvin tyytyväinen, ei vedä ikkunoista ja parvekkeen ovesta ja muutoinkin tasapainotettuna toimii kuin uutena.</q><small>Jouni, Helsinki</small></div>
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Antoi hyödyllisiä ohjeita, joilla ikkunoiden vetoisuutta jatkossakin pidetään aisoissa. Sähköinen raportti työsuoritteesta on myös tärkeä lisä.</q><small>Lauri, Helsinki</small></div>
+</div></div>
+<div class="pal"><b class="pl-h">Kotona taas mukava olla</b><div class="arv">
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Ei puhalla eikä ulise ikkunat enää. Paljon lämpimämpikin nyt.</q><small>Pauliina</small></div>
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Kotiimme palasi lämpö ja ulkoa tulevat äänet hävisivät uusien tiivisteiden myötä.</q><small>Sari</small></div>
+</div></div>
+</div></section>
+
+<section class="os"><div class="w">
+<h2><span>Tiimi</span> <span>KilpiLasin takana</span></h2>
+<p class="lead">Tässä porukka, joka huoltaa ikkunat ja ovet. Yhdessä olemme huoltaneet yli 15 440 ikkunaa ja yli 3 583 ovea.</p>
+<img src="/img/tiimi.jpg" alt="KilpiLasin tiimi pakettiautojen edessä" width="1873" height="1024" loading="lazy" style="display:block;width:100%;height:auto;border-radius:12px;margin:10px 0 4px">
+<a class="cta" href="#kuvalomake">Lähetä kuva ikkunastasi</a>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Et sitoudu mihinkään ennen kuin hyväksyt tarjouksen</h2>
+<ul class="rastit">
+<li><span><b>Kuvat ja arvio.</b> <span>Maksuton, eikä sido mihinkään.</span></span></li>
+<li><span><b>Kartoituskäynti.</b> <span>Maksuton. Saat kirjallisen tarjouksen.</span></span></li>
+<li><span><b>Hinta.</b> <span>Urakkahinta sovitaan etukäteen.</span></span></li>
+<li><span><b>Maksu.</b> <span>Maksat vasta, kun olet hyväksynyt valmiin työn.</span></span></li>
+<li><span><b>Tiiveystakuu.</b> <span>Kun huoltoremonttiin kuuluu tiivistys, saat KilpiLasin tiiveystakuun. Ehdot tarjouksessa.</span></span></li>
+<li><span><b>Kotitalousvähennys.</b> <span>Laskun mukana tulee todistus kotitalousvähennystä varten.</span></span></li>
+</ul>
+<a class="cta" href="#kuvalomake">Lähetä kuva ikkunastasi</a>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Kysymyksiä ennen kuin lähetät kuvat</h2>
+<div class="ukk"><h3>Maksaako kuvien lähettäminen jotain?</h3><p>Ei. Kuvat ja arvio ovat maksuttomia eivätkä sido mihinkään.</p></div>
+<div class="ukk"><h3>Montako kuvaa pitää lähettää?</h3><p>Yksi riittää. Parhaiten näkee, kun kuvaat koko ikkunan ja lähikuvan ongelmakohdasta.</p></div>
+<div class="ukk"><h3>Entä jos en ehdi vastata puhelimeen?</h3><p>Soitamme uudelleen.</p></div>
+<div class="ukk"><h3>Millä alueella toimitte?</h3><p>Uudellamaalla.</p></div>
+<div class="ukk"><h3>Mitä huolto maksaa?</h3><p>Hinta riippuu ikkunoiden ja ovien määrästä ja kunnosta. Kartoituskäynnin jälkeen saat kirjallisen tarjouksen, ja urakkahinta sovitaan etukäteen.</p></div>
+<div class="ukk"><h3>Huollatteko myös ovet?</h3><p>Kyllä. Ovien huoltoväli on 10 vuotta ja ikkunoiden 15 vuotta.</p></div>
+<div class="ukk"><h3>Saako huollosta kotitalousvähennyksen?</h3><p>Laskun mukana tulee todistus kotitalousvähennystä varten.</p></div>
+<div class="ukk"><h3>Mitä kuville tapahtuu?</h3><p>Käytämme kuvia vain ikkunoiden arvioon.</p></div>
+</div></section>
+
+<section class="os"><div class="w">
+<h2>Lähetä kuvat nyt, ennen kuin pyydät tarjousta uusista ikkunoista.</h2>
+<div id="kuvalomake-2">
+<div id="kl-kuvapyynto-2" data-kilpisoft-kuvapyynto="kilpilasi"><a class="cta" href="#kuvalomake">Lähetä kuva ikkunastasi</a></div>
+</div>
+<div class="arvio"><span class="t">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span>4,7 / 5 (312 arvostelua)</span></div>
+<div class="arv hero-arv">
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Aikataulutus onnistui ja erittäin mukava ja kohtelias asentaja. Lämpöä riittää!</q><small>Gun, Helsinki</small></div>
+<div><span class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Erinomainen palvelu kokonaisuudessaan ja loistava hinta-laatusuhde!</q><small>Mika, Kirkkonummi</small></div>
+</div>
+</div></section>
+
+<div class="foot"><p>KilpiLasi · KilpiKatot Oy · Y-tunnus 3263827-9 · Tietosuojaseloste</p></div>
+</div>
+<script>
+(function(){var v=document.querySelector('.klka .kl-av'),b=document.querySelector('.klka .kl-unmute');if(!v||!b)return;try{var p=v.play();if(p?p.catch:false)p.catch(function(){});}catch(e){}b.addEventListener('click',function(e){e.preventDefault();v.muted=false;v.loop=false;v.currentTime=0;try{v.play();}catch(x){}b.style.display='none';});})();
+</script>
+
+<script>
+(function(){var t=0;function f(){var d=document.getElementById('klcta');if(!d){if(t++<40)setTimeout(f,250);return;}var a=d.querySelector('a.kp');if(a?!d.querySelector('.kpk'):false){var k=a.cloneNode(false);var cs=getComputedStyle(a);for(var i=0;i<cs.length;i++){k.style.setProperty(cs[i],cs.getPropertyValue(cs[i]));}k.style.removeProperty('visibility');k.style.removeProperty('opacity');k.style.removeProperty('transition');k.className='kpk';k.textContent='Lähetä kuva ikkunastasi';k.setAttribute('href','#kuvalomake');a.parentNode.insertBefore(k,a);a.style.display='none';}if(!('IntersectionObserver' in window))return;var v=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.add(e.target);else v.delete(e.target);});d.style.display=v.size?'none':'';});['kuvalomake','kuvalomake-2'].forEach(function(i){var el=document.getElementById(i);if(el)o.observe(el);});}f();})();
+</script>
+<script src="https://kilpisoft.com/embed-kuvapyynto.js" async></script>
+
+</body></html>
